@@ -1,0 +1,29 @@
+package com.alvaro.streaming.buissness.controllers;
+
+import com.alvaro.streaming.buissness.entities.api.dto.ChangePasswordReq;
+import com.alvaro.streaming.buissness.entities.api.dto.UserCreateReq;
+import com.alvaro.streaming.buissness.services.client.RegisterServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
+
+@RestController
+public class RegisterController {
+
+    @Autowired
+    RegisterServiceImpl registerService;
+
+    @PostMapping("/register")
+    public Map<String, Object> registerUserClient(@RequestBody UserCreateReq user){
+        return registerService.saveClientUser(user);
+    }
+
+    @PostMapping("/register/change-password")
+    public ResponseEntity<?> changePassword(@RequestBody ChangePasswordReq req){
+        return registerService.changePassword(req);
+    }
+}
