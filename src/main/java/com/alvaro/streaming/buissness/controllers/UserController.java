@@ -15,11 +15,7 @@ public class UserController {
     @Autowired
     UserServiceDto userService;
 
-    @GetMapping("/users/{page}")
-    public ResponseEntity<org.springframework.data.domain.Page<UserDto>> getUsers(
-            org.springframework.data.domain.Pageable pageable) {
-        return ResponseEntity.ok(userService.findAllPageable(pageable));
-    }
+
 
     @GetMapping("/users")
     public ResponseEntity<?> getListUsers() {
@@ -28,7 +24,7 @@ public class UserController {
 
     @GetMapping("/users/page/{page}")
     public ResponseEntity<?> listPageable(@PathVariable Integer page) {
-        Pageable pageable = PageRequest.of(page, 3);
+        Pageable pageable = PageRequest.of(page, 10);
         return ResponseEntity.status(200).body(userService.findAllPageable(pageable));
     }
 
