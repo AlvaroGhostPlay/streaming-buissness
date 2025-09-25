@@ -24,6 +24,7 @@ public class JapUserDetailService implements UserDetailsService {
     @Transactional(readOnly = true)
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        System.out.println(username);
         Optional<User> userOptional = userRepository.findByUsername(username);
 
         if (!userOptional.isPresent()) {
@@ -36,6 +37,8 @@ public class JapUserDetailService implements UserDetailsService {
                         .stream()
                 .map(s -> new SimpleGrantedAuthority(s.getRole())).collect(Collectors.toList());
 
+
+        System.out.println(user.getPassword());
         return new org.springframework.security.core.userdetails.User(username,
                 user.getPassword(),
                 true,

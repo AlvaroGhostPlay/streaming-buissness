@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public record ProductStatusDto(
         Long productId,
         String productName,
-        Long price,
+        Double price,
         LocalDate renewedAt,
         LocalDate expiresAt,
         String tag, // SIN_PRODUCTO | VENCIDO | VENCE_HOY | ACTIVO (o POR_VENCER si quieres)

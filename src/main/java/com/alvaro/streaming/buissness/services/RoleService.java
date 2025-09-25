@@ -1,7 +1,6 @@
 package com.alvaro.streaming.buissness.services;
 
 import com.alvaro.streaming.buissness.entities.Role;
-import com.alvaro.streaming.buissness.entities.api.dto.RoleDto;
 
 import java.util.List;
 import java.util.Optional;

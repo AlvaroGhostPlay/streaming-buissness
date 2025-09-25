@@ -1,7 +1,6 @@
 package com.alvaro.streaming.buissness.services;
 
 import com.alvaro.streaming.buissness.entities.Role;
-import com.alvaro.streaming.buissness.entities.api.dto.RoleDto;
 import com.alvaro.streaming.buissness.entities.api.mapper.RoleMapper;
 import com.alvaro.streaming.buissness.repositories.RoleRepository;
 import org.springframework.beans.factory.annotation.Autowired;

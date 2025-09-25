@@ -1,7 +1,6 @@
 package com.alvaro.streaming.buissness.repositories;
 
 import com.alvaro.streaming.buissness.entities.Product;
-import com.alvaro.streaming.buissness.entities.api.dto.ClientProductFlat;
 import com.alvaro.streaming.buissness.entities.api.dto.ProductAll;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

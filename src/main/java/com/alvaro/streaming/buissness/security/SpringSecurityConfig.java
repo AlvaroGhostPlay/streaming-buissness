@@ -56,8 +56,8 @@ public class SpringSecurityConfig {
                     .requestMatchers(HttpMethod.PUT, "/user/{id}").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.DELETE, "/user/{id}").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.GET, "/user/**", "/users","/api/images-inicio/**", "/roles").hasRole("ADMIN")
-                    .requestMatchers(HttpMethod.POST, "/register", "/register/change-password").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/hero", "/api/nosotros/{tipo}", "api/plataforms", "api/section-image/{tipo}").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/register/**", "/contact-email").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/hero", "/api/nosotros/{tipo}", "api/plataforms", "api/section-image/{tipo}", "/phone-types").permitAll()
                     .anyRequest().authenticated())
                 .cors(cors -> cors.configurationSource(configurationSource()))
                 .addFilter(new JwtAuthenticationFilter(authenticationManager(), userRepository)) //Esto es del login para crear el token

@@ -6,7 +6,7 @@ public record ProductDto(
         Long idCorr,
         Long productId,
         String productName,
-        Long price,
+        Double price,
         LocalDate renewedAt,
         LocalDate expiresAt
 ) {

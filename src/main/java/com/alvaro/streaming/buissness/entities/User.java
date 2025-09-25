@@ -12,7 +12,8 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_user")
+    private Long idUser;
 
     private String username;
     private String password;
@@ -24,7 +25,7 @@ public class User {
     @Column(name = "pass_update")
     private LocalDate passwordModifiedDate;
     @Column(name = "need_chg_pass")
-    private boolean needChgPass;
+    private Boolean needChgPass;
 
     //@JsonBackReference
     //hacer esto para cuando no este la tabla intermedia y sea de muchos a muchos
@@ -40,7 +41,7 @@ public class User {
 
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval=true)
     @JoinColumn(name = "client_id", nullable = false, unique = true,
-            foreignKey = @ForeignKey(name = "fk_c_clientId"))
+            foreignKey = @ForeignKey(name = "fk_c_client_id"))
     private Client client;
 
 
@@ -98,11 +99,11 @@ public class User {
     }
 
     public Long getId() {
-        return id;
+        return idUser;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idUser = id;
     }
 
     public Client getClient() {
@@ -113,11 +114,11 @@ public class User {
         this.client = client;
     }
 
-    public boolean isNeedChgPass() {
+    public Boolean isNeedChgPass() {
         return needChgPass;
     }
 
-    public void setNeedChgPass(boolean needChgPass) {
+    public void setNeedChgPass(Boolean needChgPass) {
         this.needChgPass = needChgPass;
     }
 

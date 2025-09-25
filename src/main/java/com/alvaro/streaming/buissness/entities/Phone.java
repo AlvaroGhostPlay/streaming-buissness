@@ -9,10 +9,11 @@ public class Phone {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_phone")
+    private Long idPhone;
     private String number;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)      // unidireccional
-    @JoinColumn(name = "phone_type_id", nullable = false,
+    @JoinColumn(name = "id_phone_type", nullable = false,
             foreignKey = @ForeignKey(name = "fk_phones_users_type"))
     private PhoneType type;
 
@@ -22,11 +23,11 @@ public class Phone {
     private Client client;
 
     public Long getId() {
-        return id;
+        return idPhone;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idPhone = id;
     }
 
     public PhoneType getType() {

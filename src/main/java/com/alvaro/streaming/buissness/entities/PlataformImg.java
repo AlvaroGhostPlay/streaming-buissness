@@ -9,7 +9,8 @@ import jakarta.persistence.*;
 public class PlataformImg {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_plataforms_img")
+    private Long idPlataformsImg;
     @OneToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(
             name = "product_id",
@@ -19,45 +20,45 @@ public class PlataformImg {
             foreignKey = @ForeignKey(name = "fk_plataforms_img_product")
     )
     private Product product;
-    @Column(nullable = false, length = 512)
-    private String image;
+    @Column(nullable = false, length = 512, name = "image_key")
+    private String imageKey;
     @Column(nullable = false)
-    private Integer orden;
+    private Integer order;
 
     // Activo/inactivo para mostrar o no la slide
     @Column(nullable = false)
-    private Boolean activo = true;
+    private Boolean activate = true;
 
     public Long getId() {
-        return id;
+        return idPlataformsImg;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idPlataformsImg = id;
     }
 
     public String getImage() {
-        return image;
+        return imageKey;
     }
 
     public void setImage(String image) {
-        this.image = image;
+        this.imageKey = image;
     }
 
     public Integer getOrden() {
-        return orden;
+        return order;
     }
 
     public void setOrden(Integer orden) {
-        this.orden = orden;
+        this.order = orden;
     }
 
     public Boolean getActivo() {
-        return activo;
+        return activate;
     }
 
     public void setActivo(Boolean activo) {
-        this.activo = activo;
+        this.activate = activo;
     }
 
     public Product getProduct() {

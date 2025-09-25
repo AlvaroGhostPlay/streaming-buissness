@@ -8,24 +8,25 @@ public class Nosotros {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_nosotros")
+    private Long idNosotros;
 
-    @Column(nullable = false, name = "descripcion")
+    @Column(nullable = false)
     private String description;
 
-    @Column(nullable = false, name = "image_url")
-    private String imageUrl;
-    private Long tipo;
-    private boolean activo;
-    @Column(nullable = false, name = "titulo")
+    @Column(nullable = false, name = "image_key")
+    private String imageKey;
+    private Long type;
+    private boolean activate;
+    @Column(nullable = false)
     private String title;
 
     public Long getId() {
-        return id;
+        return idNosotros;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idNosotros = id;
     }
 
     public String getDescription() {
@@ -37,27 +38,27 @@ public class Nosotros {
     }
 
     public String getImageUrl() {
-        return imageUrl;
+        return imageKey;
     }
 
     public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+        this.imageKey = imageUrl;
     }
 
     public Long getTipo() {
-        return tipo;
+        return type;
     }
 
     public void setTipo(Long tipo) {
-        this.tipo = tipo;
+        this.type = tipo;
     }
 
     public boolean isActivo() {
-        return activo;
+        return activate;
     }
 
     public void setActivo(boolean activo) {
-        this.activo = activo;
+        this.activate = activo;
     }
 
     public String getTitle() {

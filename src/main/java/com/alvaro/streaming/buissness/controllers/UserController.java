@@ -1,8 +1,6 @@
 package com.alvaro.streaming.buissness.controllers;
 
-import com.alvaro.streaming.buissness.entities.api.dto.UserCreateReq;
 import com.alvaro.streaming.buissness.entities.api.dto.UserDto;
-import com.alvaro.streaming.buissness.entities.api.dto.UserUpdateReq;
 import com.alvaro.streaming.buissness.services.user.UserServiceDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -37,11 +35,6 @@ public class UserController {
     @GetMapping("/user/{id}")
     public ResponseEntity<?> getUser(@PathVariable Long id) {
         return ResponseEntity.status(200).body(userService.findById(id));
-    }
-
-    @PostMapping("/user")
-    public ResponseEntity<?> createUser(@RequestBody UserCreateReq user) {
-        return ResponseEntity.status(201).body(userService.save(user));
     }
 
     @PutMapping("/user/{id}")

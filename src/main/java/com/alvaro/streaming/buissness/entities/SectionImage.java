@@ -8,45 +8,46 @@ public class SectionImage {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    @Column(nullable = false, name = "image_url")
-    private String imageUrl;
+    @Column(name = "id_section_image")
+    private Long idSectionImage;
+    @Column(nullable = false, name = "image_key")
+    private String imageKey;
 
     @Column(nullable = false)
-    private Long tipo;
+    private Long type;
 
-    @Column(nullable = false, name = "activo")
-    private boolean active;
+    @Column(nullable = false)
+    private boolean activate;
 
     public Long getId() {
-        return id;
+        return idSectionImage;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idSectionImage = id;
     }
 
     public String getImageUrl() {
-        return imageUrl;
+        return imageKey;
     }
 
     public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+        this.imageKey = imageUrl;
     }
 
     public Long getTipo() {
-        return tipo;
+        return type;
     }
 
     public void setTipo(Long tipo) {
-        this.tipo = tipo;
+        this.type = tipo;
     }
 
     public boolean isActive() {
-        return active;
+        return activate;
     }
 
     public void setActive(boolean active) {
-        this.active = active;
+        this.activate = active;
     }
 }

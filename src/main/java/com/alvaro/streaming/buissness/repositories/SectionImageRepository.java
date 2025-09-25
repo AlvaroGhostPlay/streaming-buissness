@@ -9,12 +9,12 @@ import java.util.Optional;
 
 public interface SectionImageRepository extends JpaRepository<SectionImage, Long> {
     @Query(
-            "select si from SectionImage si where si.tipo = ?1 and si.active = true "
+            "select si from SectionImage si where si.type = ?1 and si.activate = true "
     )
     Optional<SectionImage> findByTipo(Long tipo);
 
     @Query(
-            "select si from SectionImage si where si.tipo = ?1 and si.active = true "
+            "select si from SectionImage si where si.type = ?1 and si.activate = true "
     )
     List<SectionImage> listByTipo(Long tipo);
 }

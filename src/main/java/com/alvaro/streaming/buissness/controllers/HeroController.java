@@ -1,12 +1,8 @@
 package com.alvaro.streaming.buissness.controllers;
 
 import com.alvaro.streaming.buissness.entities.Nosotros;
-import com.alvaro.streaming.buissness.entities.PlataformImg;
 import com.alvaro.streaming.buissness.entities.SectionImage;
 import com.alvaro.streaming.buissness.entities.api.dto.CardResponse;
-import com.alvaro.streaming.buissness.entities.api.dto.ProductDtoResp;
-import com.alvaro.streaming.buissness.repositories.HeroRepository;
-import com.alvaro.streaming.buissness.repositories.PlataformImgRepository;
 import com.alvaro.streaming.buissness.services.StorageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.Duration;
 import java.util.List;

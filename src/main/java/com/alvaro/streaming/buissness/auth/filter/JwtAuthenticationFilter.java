@@ -113,6 +113,9 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             }
             """.formatted(username, expiresAt == null ? "null" : "\"" + expiresAt + "\"");
 
+            response.getWriter().write("""
+            {"message":"Usuario necesita cambio de contraseña","reason":"PASSWORD_NEED_CHANGE"}
+            """);
             response.getWriter().write(body);
             return;
         }

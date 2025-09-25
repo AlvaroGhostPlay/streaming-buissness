@@ -1,8 +1,9 @@
 package com.alvaro.streaming.buissness.services.user;
 
 import com.alvaro.streaming.buissness.entities.*;
-import com.alvaro.streaming.buissness.entities.api.dto.*;
 import com.alvaro.streaming.buissness.entities.api.mapper.UserMapper;
+import com.alvaro.streaming.buissness.entities.api.dto.PhoneDto;
+import com.alvaro.streaming.buissness.entities.api.dto.UserDto;
 import com.alvaro.streaming.buissness.repositories.*;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,9 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
 import java.security.SecureRandom;
-import java.time.LocalDate;
 import java.util.*;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @CrossOrigin
@@ -73,46 +72,6 @@ public class UserServiceDtoImpl implements UserServiceDto{
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("No se encontro el usuario con el ID: " + id));
         return userMapper.toDto(user);
-    }
-
-
-
-    @Transactional
-    public UserDto save(UserCreateReq userReq) {
-        User u = new User();
-        String username = userReq.name().split(" ")[0].substring(0,2)
-                + userReq.name().split(" ")[1].substring(0,2)
-                + userReq.lastname().split(" ")[0].substring(0,3)
-                + userReq.lastname().split(" ")[0].substring(0,3)
-                + (new Random().nextInt(100) +1);
-        String tempPlain = generateTempPassword(10);
-        LocalDate expiracion = LocalDate.now().plusDays(1);
-
-        u.setUsername(username.toUpperCase());
-        u.setPassword(this.passwordEncoder.encode(tempPlain));
-        u.setPasswordTemporalExpiryDate(expiracion);
-
-
-// Roles gestionados
-        Set<Role> managed = new HashSet<>();
-        if (userReq.roles() != null) {
-            managed = userReq.roles().stream()
-                    .map(r -> roleRepository.findByName(r)
-                            .orElseThrow(() -> new EntityNotFoundException("Role not found: " + r)))
-                    .collect(Collectors.toCollection(LinkedHashSet::new));
-        } else {
-            managed = roleRepository.findByName("ROLE_USER").stream().collect(Collectors.toCollection(LinkedHashSet::new));
-        }
-        u.setRoles(managed);
-
-
-// Phones gestionados
-        if (userReq.phones() != null) {
-
-        }
-        this.userRepository.save(u);
-        //sendTempPasswordEmail(c.getEmail(), tempPlain, u.getUsername());
-        return this.toDto(u);
     }
 
     @Transactional

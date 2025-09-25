@@ -1,7 +1,5 @@
 package com.alvaro.streaming.buissness.entities.api.dto;
 
-import com.alvaro.streaming.buissness.entities.Client;
-
 import java.util.Set;
 
 public record UserDto (

@@ -7,16 +7,18 @@ import jakarta.persistence.*;
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_product")
+    private Long idProduct;
+    @Column(name = "product_name")
     private String productName;
-    private Long price;
+    private Double price;
 
     public Long getId() {
-        return id;
+        return idProduct;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idProduct = id;
     }
 
     public String getProducName() {
@@ -27,11 +29,11 @@ public class Product {
         this.productName = producName;
     }
 
-    public Long getPrice() {
+    public Double getPrice() {
         return price;
     }
 
-    public void setPrice(Long price) {
+    public void setPrice(Double price) {
         this.price = price;
     }
 }

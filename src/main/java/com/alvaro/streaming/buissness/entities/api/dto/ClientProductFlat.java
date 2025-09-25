@@ -9,7 +9,7 @@ public record ClientProductFlat(
         String email,
         Long productId,
         String productName,
-        Long price,
+        Double price,
         LocalDate renewedAt,
         LocalDate expiresAt
 ) {}

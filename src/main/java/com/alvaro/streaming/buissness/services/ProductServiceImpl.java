@@ -161,7 +161,7 @@ public class ProductServiceImpl {
     }
 
     private ClientProductDto toClientProductDto(ProductAll productDtoClient) {
-        ProductDto dto1 = new ProductDto(productDtoClient.idCorr(), productDtoClient.productId(), productDtoClient.productName(),productDtoClient.price(),productDtoClient.renewedAt(),productDtoClient.expiresAt());
+        ProductDto dto1 = new ProductDto(productDtoClient.idCorr(), productDtoClient.productId(), productDtoClient.productName(), productDtoClient.price(),productDtoClient.renewedAt(),productDtoClient.expiresAt());
         return new ClientProductDto (productDtoClient.clientId(), productDtoClient.name(), productDtoClient.lastname(), productDtoClient.email(),dto1);
     }
 }

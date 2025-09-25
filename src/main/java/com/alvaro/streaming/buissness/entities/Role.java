@@ -12,7 +12,8 @@ import java.util.Set;
 public class Role {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_role")
+    private Long idRole;
     private String name;
 
     @JsonBackReference
@@ -25,11 +26,11 @@ public class Role {
     }
 
     public Long getId() {
-        return id;
+        return idRole;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idRole = id;
     }
 
     public Set<User> getUsers() {
@@ -52,7 +53,7 @@ public class Role {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Role other)) return false;
-        return id != null && id.equals(other.id);
+        return idRole != null && idRole.equals(other.idRole);
     }
     @Override
     public int hashCode() { return 31; }

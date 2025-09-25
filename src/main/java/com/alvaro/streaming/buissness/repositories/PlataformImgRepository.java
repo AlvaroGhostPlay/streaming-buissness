@@ -7,12 +7,12 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 
 public interface PlataformImgRepository extends JpaRepository<PlataformImg, Long> {
-    List<PlataformImg> findAllByActivoTrueOrderByOrdenAsc();
+    List<PlataformImg> findAllByActivateTrueOrderByOrderAsc();
     @Query(
             """
             Select pi from PlataformImg pi join fetch pi.product
-            where pi.activo = true
-            order by pi.orden asc 
+            where pi.activate = true
+            order by pi.order asc 
             """
     )
     List<PlataformImg> findAllByOrderByOrdenAsc();

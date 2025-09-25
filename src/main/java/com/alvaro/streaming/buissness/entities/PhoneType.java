@@ -8,16 +8,17 @@ public class PhoneType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_phone_type")
+    private Long idPhoneType;
     private String name;
     private String code;
 
     public Long getId() {
-        return id;
+        return idPhoneType;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idPhoneType = id;
     }
 
     public String getName() {
@@ -36,6 +37,6 @@ public class PhoneType {
         this.code = code;
     }
 
-    @Override public boolean equals(Object o){ if(this==o) return true; if(!(o instanceof PhoneType other)) return false; return id!=null && id.equals(other.id); }
+    @Override public boolean equals(Object o){ if(this==o) return true; if(!(o instanceof PhoneType other)) return false; return idPhoneType!=null && idPhoneType.equals(other.idPhoneType); }
     @Override public int hashCode(){ return 31; }
 }

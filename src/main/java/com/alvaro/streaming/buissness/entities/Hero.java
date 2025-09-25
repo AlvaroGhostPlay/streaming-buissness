@@ -7,7 +7,8 @@ import jakarta.persistence.*;
 public class Hero {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_hero")
+    private Long idHero;
 
     @Column(nullable = false, length = 200)
     private String title;
@@ -15,8 +16,8 @@ public class Hero {
     @Column(length = 500)
     private String subtitle;
 
-    @Column(name = "cta_url", length = 500)
-    private String ctaUrl;
+    @Column(name = "redirect_url", length = 500)
+    private String redircUrl;
 
     // Aquí guardamos el path en Supabase Storage, ej: "slides/slide1.jpg"
     @Column(name = "image_key", nullable = false, length = 500)
@@ -24,21 +25,21 @@ public class Hero {
 
     // Para ordenar las slides en el carrusel
     @Column(nullable = false)
-    private Integer orden;
+    private Integer order;
 
     // Activo/inactivo para mostrar o no la slide
     @Column(nullable = false)
-    private Boolean activo = true;
+    private Boolean activate = true;
 
     @Column(nullable = false, name = "image_url_mobile")
     private String imageUrlMobile;
 
     public Long getId() {
-        return id;
+        return idHero;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idHero = id;
     }
 
     public String getTitle() {
@@ -58,11 +59,11 @@ public class Hero {
     }
 
     public String getCtaUrl() {
-        return ctaUrl;
+        return redircUrl;
     }
 
     public void setCtaUrl(String ctaUrl) {
-        this.ctaUrl = ctaUrl;
+        this.redircUrl = ctaUrl;
     }
 
     public String getImageKey() {
@@ -74,19 +75,19 @@ public class Hero {
     }
 
     public Integer getOrden() {
-        return orden;
+        return order;
     }
 
     public void setOrden(Integer orden) {
-        this.orden = orden;
+        this.order = orden;
     }
 
     public Boolean getActivo() {
-        return activo;
+        return activate;
     }
 
     public void setActivo(Boolean activo) {
-        this.activo = activo;
+        this.activate = activo;
     }
 
     public String getImageUrlMobile() {

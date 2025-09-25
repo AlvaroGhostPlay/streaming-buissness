@@ -13,7 +13,8 @@ public class Client {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(name = "id_client")
+    private Long idClient;
     private String name;
     private String lastname;
     private String email;
@@ -39,11 +40,11 @@ public class Client {
     }
 
     public Long getId() {
-        return id;
+        return idClient;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.idClient = id;
     }
 
     public String getName() {

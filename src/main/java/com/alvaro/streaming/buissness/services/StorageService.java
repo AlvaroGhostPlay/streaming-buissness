@@ -54,7 +54,7 @@ public class StorageService {
 
     @Transactional(readOnly = true)
     public List<Hero> getHero(){
-        return repo.findAllByActivoTrueOrderByOrdenAsc().stream().map(s -> {
+        return repo.findAllByActivateTrueOrderByOrderAsc().stream().map(s -> {
             URI url = null;
             try{
                 url = signGet(s.getImageKey(), Duration.ofHours(6), bucket);
@@ -85,7 +85,7 @@ public class StorageService {
 
     @Transactional(readOnly = true)
     public List<CardResponse> getCards(){
-        return repoPlatImg.findAllByActivoTrueOrderByOrdenAsc().stream().map(s ->{
+        return repoPlatImg.findAllByActivateTrueOrderByOrderAsc().stream().map(s ->{
             URI url = null;
             try {
                 url = this.signGet(s.getImage(), Duration.ofHours(6), bucketPlataforms);
